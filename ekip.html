@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ekibimiz - HeraV Roleplay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#db2777",
+              secondary: "#f472b6",
+              accent: "#9ca3af",
+              dark: "#0a0a0a",
+              surface: "#1a1a1a",
+              light: "#ffffff",
+            },
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      [x-cloak] { display: none !important; }
+      .glass {
+        background: rgba(26, 26, 26, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(219, 39, 119, 0.1);
+      }
+      .text-gradient {
+        background: linear-gradient(to right, #db2777, #f472b6, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    </style>
+  </head>
+  <body class="bg-dark text-light font-sans" x-data="{ mobileMenu: false }">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass border-b border-primary/10">
+      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="home.html" class="flex items-center space-x-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:rotate-12 transition-transform">
+            <span class="text-white font-bold text-xl font-display">H</span>
+          </div>
+          <span class="text-2xl font-extrabold font-display tracking-tight text-gradient">HeraV RP</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-8">
+          <a href="home.html" class="text-sm font-semibold text-accent hover:text-primary transition-colors">Ana Sayfa</a>
+          <a href="hakkimizda.html" class="text-sm font-semibold text-accent hover:text-primary transition-colors">Hakkımızda</a>
+          <a href="galeri.html" class="text-sm font-semibold text-accent hover:text-primary transition-colors">Galeri</a>
+          <a href="ekip.html" class="text-sm font-semibold hover:text-primary transition-colors border-b-2 border-primary">Ekip</a>
+          <a href="https://discord.gg/dogurp" target="_blank" class="px-6 py-2.5 bg-primary hover:bg-secondary text-white rounded-full font-bold transition-all shadow-lg shadow-primary/25 flex items-center gap-2">
+            <span>Katıl</span>
+          </a>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button @click="mobileMenu = !mobileMenu" class="lg:hidden text-light">
+          <svg x-show="!mobileMenu" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+          <svg x-show="mobileMenu" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div x-show="mobileMenu" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="lg:hidden glass border-t border-primary/10 py-6 px-6 space-y-4">
+        <a href="home.html" class="block text-lg font-bold text-accent">Ana Sayfa</a>
+        <a href="hakkimizda.html" class="block text-lg font-bold text-accent">Hakkımızda</a>
+        <a href="galeri.html" class="block text-lg font-bold text-accent">Galeri</a>
+        <a href="ekip.html" class="block text-lg font-bold text-primary">Ekip</a>
+        <a href="https://discord.gg/dogurp" class="block w-full text-center py-3 bg-primary text-white rounded-xl font-bold">Discord'a Katıl</a>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <section class="pt-40 pb-20 min-h-[70vh]">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h1 class="text-5xl lg:text-7xl font-black font-display mb-6 text-gradient">Yönetim Ekibimiz</h1>
+          <p class="text-accent max-w-2xl mx-auto text-lg">HeraV deneyiminin mimarlarıyla tanışın.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Kurucu 1 -->
+          <div class="glass p-8 rounded-[40px] text-center group hover:border-primary/40 transition-all">
+            <div class="relative w-32 h-32 mx-auto mb-6">
+                <div class="absolute -inset-2 bg-gradient-to-br from-primary to-secondary rounded-full opacity-0 group-hover:opacity-40 transition-opacity blur-xl"></div>
+                <img src="images/staff/herav-nobg.png" class="relative w-full h-full rounded-full object-cover border-4 border-primary/20" alt="İhsan">
+            </div>
+            <h3 class="text-2xl font-black mb-1 text-white">İhsan</h3>
+            <p class="text-primary font-bold uppercase tracking-widest text-xs mb-4">Kurucu</p>
+            <p class="text-accent text-sm leading-relaxed">Vizyon ve yönetim stratejilerinden sorumlu kurucu ortak.</p>
+          </div>
+
+          <!-- Kurucu 2 -->
+          <div class="glass p-8 rounded-[40px] text-center group hover:border-primary/40 transition-all">
+            <div class="relative w-32 h-32 mx-auto mb-6">
+                <div class="absolute -inset-2 bg-gradient-to-br from-primary to-secondary rounded-full opacity-0 group-hover:opacity-40 transition-opacity blur-xl"></div>
+                <img src="images/staff/herav-nobg.png" class="relative w-full h-full rounded-full object-cover border-4 border-primary/20" alt="Yasin">
+            </div>
+            <h3 class="text-2xl font-black mb-1 text-white">Yasin</h3>
+            <p class="text-primary font-bold uppercase tracking-widest text-xs mb-4">Kurucu</p>
+            <p class="text-accent text-sm leading-relaxed">Teknik altyapı ve sistem geliştirmeden sorumlu kurucu ortak.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-primary/10 bg-dark">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <div class="space-y-6">
+                    <a href="home.html" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">H</span>
+                        </div>
+                        <span class="text-2xl font-extrabold text-gradient">HeraV RP</span>
+                    </a>
+                    <p class="text-accent leading-relaxed">
+                        2025'ten bu yana en kaliteli FiveM deneyimini sunmak için buradayız. Tutkulu rol yapma topluluğumuza sen de katıl.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Hızlı Bağlantılar</h4>
+                    <ul class="space-y-4 text-accent">
+                        <li><a href="home.html" class="hover:text-primary transition-colors">Ana Sayfa</a></li>
+                        <li><a href="hakkimizda.html" class="hover:text-primary transition-colors">Hakkımızda</a></li>
+                        <li><a href="galeri.html" class="hover:text-primary transition-colors">Galeri</a></li>
+                        <li><a href="ekip.html" class="hover:text-primary transition-colors">Ekip</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Destek</h4>
+                    <p class="text-accent mb-4">Herhangi bir sorun için bize ulaşın.</p>
+                    <a href="mailto:support@heravroleplay.com" class="text-primary font-bold hover:underline">support@heravroleplay.com</a>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-primary/5 text-center text-accent text-sm">
+                <p>&copy; 2025 HeraV Roleplay. Tüm hakları saklıdır. Rockstar Games ile bağlantılı değildir.</p>
+            </div>
+        </div>
+    </footer>
+  </body>
+</html>
